@@ -3,86 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Browser Image Compressor</title>
+    <title>Animated Image Compressor</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 600px; margin: 2rem auto; padding: 1rem; }
-        .controls { margin-top: 20px; padding: 15px; background: #f4f4f4; border-radius: 8px; }
-        img { max-width: 100%; margin-top: 15px; border-radius: 4px; }
-        button, .download-btn { display: inline-block; margin-top: 15px; padding: 10px 15px; background: #007bff; color: white; text-decoration: none; border: none; border-radius: 5px; cursor: pointer; }
-        button:hover, .download-btn:hover { background: #0056b3; }
-    </style>
-</head>
-<body>
-
-    <h2>⚡ Fast Browser Image Compressor</h2>
-    <p>Select an image. It will be compressed right here in your browser.</p>
-
-    <input type="file" id="uploadInput" accept="image/png, image/jpeg">
-
-    <div class="controls">
-        <label for="qualitySlider">Compression Quality: <span id="qualityValue">0.6</span></label><br>
-        <input type="range" id="qualitySlider" min="0.1" max="1.0" step="0.1" value="0.6">
-    </div>
-
-    <img id="previewImage" style="display: none;" alt="Compressed Preview">
-    <br>
-    <a id="downloadLink" class="download-btn" style="display: none;" download="compressed_image.jpg">Download Compressed Image</a>
-
-    <script>
-        const uploadInput = document.getElementById('uploadInput');
-        const qualitySlider = document.getElementById('qualitySlider');
-        const qualityValue = document.getElementById('qualityValue');
-        const previewImage = document.getElementById('previewImage');
-        const downloadLink = document.getElementById('downloadLink');
-
-        let originalImage = new Image();
-
-        // Update slider value text
-        qualitySlider.addEventListener('input', (e) => {
-            qualityValue.textContent = e.target.value;
-            if (originalImage.src) compressImage(); // Re-compress if image exists
-        });
-
-        // When user uploads a file
-        uploadInput.addEventListener('change', function(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                originalImage.src = e.target.result;
-                originalImage.onload = compressImage;
-            };
-            reader.readAsDataURL(file);
-        });
-
-        // The core compression logic using HTML5 Canvas
-        function compressImage() {
-            // Create a temporary canvas
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-
-            // Set canvas to original image dimensions
-            canvas.width = originalImage.width;
-            canvas.height = originalImage.height;
-
-            // Draw the original image onto the canvas
-            ctx.drawImage(originalImage, 0, 0, canvas.width, canvas.height);
-
-            // Get the quality from the slider (0.1 to 1.0)
-            const quality = parseFloat(qualitySlider.value);
-
-            // Export the canvas as a JPEG with the new quality
-            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
-
-            // Update UI
-            previewImage.src = compressedDataUrl;
-            previewImage.style.display = 'block';
-            
-            downloadLink.href = compressedDataUrl;
-            downloadLink.style.display = 'inline-block';
+        /* Base Reset & Animated Background */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            min-height: 100vh; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #ff6a00, #ee0979);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff; padding: 20px; overflow-x: hidden;
         }
-    </script>
 
-</body>
-</html>
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 1. ENTRANCE ANIMATION: Floating Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px;
+            padding: 40px; width: 100%; max-width: 700px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); text-align: center;
+            /* Animation starts here */
+            animation: fadeInUp 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+            opacity: 0; transform: translateY(40px);
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { margin-bottom: 10px; font-size: 2.2rem; font-weight: 800; letter-spacing: 1px; }
+        p.subtitle { margin-bottom: 30px; opacity: 0.85; }
+
+        /* 2. INTERACTIVE PHYSICS: Upload Zone */
+        .upload-zone {
+            border: 2px dashed rgba(255, 255, 255, 0.5); border-radius: 15px; padding: 40px 20px;
+            cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255, 255, 255, 0.05); margin-bottom: 25px; display: block;
+        }
+        
+        .upload-zone:hover { background: rgba(255, 255, 255, 0.15); border-color: #fff; transform: scale(1.02); }
+        
+        /* Dragging over animation */
+        .upload-zone.dragover {
+            background: rgba(35, 213, 171, 0.2); border-color: #23d5ab;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1.02); box-shadow: 0 0 10px rgba(35, 213, 171, 0.5); }
+            to { transform: scale(1.05); box-shadow:
