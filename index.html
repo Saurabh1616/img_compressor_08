@@ -47,19 +47,25 @@
 
         /* Drag & Drop Zone */
         .upload-zone {
-            border: 2px dashed rgba(255, 255, 255, 0.6);
-            border-radius: 15px;
-            padding: 40px 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: rgba(255, 255, 255, 0.05);
-            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.15); /* Sleek solid border instead of dashed */
+            border-radius: 15px; padding: 40px 20px;
+            cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255, 255, 255, 0.05); margin-bottom: 25px; display: block;
+            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.02); /* Very subtle inner glow */
         }
-        .upload-zone:hover, .upload-zone.dragover {
-            background: rgba(255, 255, 255, 0.2);
-            border-color: #fff;
+        
+        .upload-zone:hover { 
+            background: rgba(255, 255, 255, 0.15); 
+            border-color: rgba(255, 255, 255, 0.4); 
+            transform: scale(1.02); 
         }
-        .upload-zone input[type="file"] { display: none; }
+        
+        /* Dragging over animation */
+        .upload-zone.dragover {
+            background: rgba(35, 213, 171, 0.2); 
+            border-color: #23d5ab;
+            animation: pulse 1s infinite alternate;
+        }
         
         /* Controls */
         .controls { margin-bottom: 25px; text-align: left; }
@@ -97,8 +103,8 @@
 <body>
 
     <div class="glass-card">
-        <h1>✨ Magic Image Compressor</h1>
-        <p class="subtitle">Shrink your images without losing quality. 100% private and runs entirely in your browser.</p>
+        <h1>✨ SR Magic Image Compressor</h1>
+        <p class="subtitle">Shrink your images without losing quality. 100% private and runs entirely in your browser.Dont forget to follow us </p>
 
         <label class="upload-zone" id="dropZone">
             <input type="file" id="uploadInput" accept="image/png, image/jpeg, image/webp">
@@ -263,4 +269,5 @@
     </script>
 </body>
 </html>
+
 
